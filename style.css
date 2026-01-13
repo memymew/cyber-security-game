@@ -353,21 +353,24 @@ button.sketch-btn:hover {
 #side-menu {
     position: fixed;
     top: 0;
-    left: -300px;
+    left: 0;
     width: 280px;
     height: 100%;
     background: white;
     box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
     z-index: 2001;
-    transition: left 0.3s ease;
+    transition: transform 0.3s ease, visibility 0.3s;
     padding: 20px;
     text-align: left;
     display: flex;
     flex-direction: column;
+    transform: translateX(-100%);
+    visibility: hidden;
 }
 
 #side-menu.active {
-    left: 0;
+    transform: translateX(0);
+    visibility: visible;
 }
 
 .menu-header {
