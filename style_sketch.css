@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Itim", cursive;
+    background: #fff;
+    color: #111;
+    text-align: center;
+}
+
+.container {
+    max-width: 480px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* Sections for demo purposes */
+.section {
+    margin-bottom: 60px;
+}
+
+h1.story-text {
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.sketch-img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px auto;
+    /* Optional: multiply blend mode if the image has white background to blend better, 
+       though transparent PNG is preferred. Since we have generated images with likely white bg: */
+    mix-blend-mode: multiply;
+}
+
+/* Options/Buttons styled as the reference */
+.options-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+button.sketch-btn {
+    width: 100%;
+    padding: 15px 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: "Itim", cursive;
+    font-size: 18px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+button.sketch-btn:hover {
+    border-color: #aaa;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Search bar pill mock (visual only from reference) */
+.search-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-top: -50px;
+    /* Pull it up over the image */
+    position: relative;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+}

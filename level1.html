@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ด่าน 1 — SMS หลอกลวง</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game_engine.js"></script>
+</head>
+
+<body>
+
+    <div id="scene-container"></div>
+
+    <script>
+        const level = 1;
+
+        const scenes = [
+            {
+                img: "images/level1_scene1.png",
+                story: "เช้านี้คุณได้รับข้อความลึกลับ บอกว่า “ได้รับรางวัลใหญ่!”",
+                question: "คุณคิดว่าข้อความนี้ควรเชื่อไหม?",
+                options: [
+                    "เชื่อทันที",
+                    "ยังไม่แน่ใจ",
+                    "กดลิงก์เลย",
+                    "ไม่สนใจข้อความ"
+                ],
+                correct: 1,
+                reason: "ข้อความลักษณะนี้มักเป็น SMS หลอกลวง ควรพิจารณาก่อนว่ามาจากไหน"
+            },
+            {
+                img: "images/level1_scene2.png",
+                story: "ข้อความบอกว่า “เพียงกรอกข้อมูลบัตรประชาชน รับเงินทันที”",
+                question: "คุณควรทำอย่างไร?",
+                options: [
+                    "กรอกข้อมูลให้เขา",
+                    "ค้นหาชื่อผู้ส่งในอินเทอร์เน็ต",
+                    "ส่งเลขบัญชีให้เขา",
+                    "บล็อกและลบข้อความ"
+                ],
+                correct: 1, // Or block/delete? Original logic favored 'check sender' or 'block'. Let's pick safer 'block' or 'check'. Original had multiple correct paths but engine supports one. Let's stick to common sense logic. 
+                // Creating scene specific options. 
+                // Re-reading original level1 options... some led to next scene regardless of answer but feedback differed.
+                // New engine logic is strictly: Correct -> Score++, Incorrect -> No Score. Then Next.
+                // Let's adapt:
+                // Option 1: Give info (Bad)
+                // Option 2: Check internet (Good)
+                // Option 3: Give bank (Bad)
+                // Option 4: Block (Good)
+                // I'll pick Option 4 (Index 3) as best practice, OR Option 2 (Index 1).
+                // Let's pick Index 3 (Block) as safest.
+                // WAIT, looking at original code: 'ค้นหาชื่อผู้ส่ง' was TRUE. 'บล๊อกผู้ส่ง' was TRUE.
+                // I will use 'บล๊อกและลบข้อความ' as the correct answer here for simplicity.
+                correct: 3,
+                reason: "ควรบล็อกและลบข้อความทันทีเพื่อป้องกันการเผลอกดลิงก์ หรือตรวจสอบให้แน่ใจก่อน"
+            },
+            {
+                img: "images/level1_scene3.png",
+                story: "ต่อมาเขาส่งลิงก์เว็บปลอมให้คุณ",
+                question: "วิธีสังเกตเว็บอันตราย?",
+                options: [
+                    "URL แปลก ๆ แต่ไม่น่าสงสัยหรอก",
+                    "ชื่อโดเมนผิด หรือสะกดเพี้ยน",
+                    "ไม่มี https",
+                    "โลโก้ผิดแต่ไม่น่าจะเป็นไร"
+                ],
+                correct: 1,
+                reason: "ชื่อโดเมนที่สะกดผิดหรือแปลกตาเป็นสัญญาณชัดเจนของเว็บปลอม"
+            },
+            {
+                img: "images/level1_scene4.png",
+                story: "เขายังขู่คุณว่า “ถ้าไม่ทำตอนนี้บัญชีจะถูกระงับ!”",
+                question: "คุณควรตอบสนองอย่างไร?",
+                options: [
+                    "รีบโอนเงินให้เขา",
+                    "โทรกลับหาหน่วยงานจริง",
+                    "ขอเลขบัญชีเพิ่ม",
+                    "ไม่สนใจและบล็อกเขา"
+                ],
+                correct: 1,
+                reason: "ควรติดต่อหน่วยงานจริงผ่านช่องทางทางการเพื่อยืนยันข้อมูล"
+            },
+            {
+                img: "images/level1_scene5.png",
+                story: "สุดท้าย เขาพยายามให้คุณส่ง OTP",
+                question: "ควรทำอย่างไร?",
+                options: [
+                    "ส่งให้เลย",
+                    "ปฏิเสธทันที",
+                    "แจ้งเตือนคนอื่นระวัง",
+                    "ถามว่าเขาต้องการไปทำไม"
+                ],
+                correct: 1,
+                reason: "OTP เป็นรหัสความปลอดภัยส่วนบุคคล ห้ามบอกใครเด็ดขาด"
+            }
+        ];
+
+        const lesson = "มิจฉาชีพอาจมาในทุกช่องทาง ไม่ว่าจะเป็น SMS, อีเมล หรือลิงก์แปลกปลอม ควรมีสติ ตรวจสอบที่มา และไม่กดลิงก์ที่ไม่รู้จักเด็ดขาด";
+        startLevel(level, scenes, lesson);
+    </script>
+
+</body>
+
+</html>

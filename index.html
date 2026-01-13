@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เว็บเกมรู้ทันออนไลน์</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Hamburger Menu -->
+    <div id="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <div id="side-menu">
+        <div class="menu-header">
+            <h3>แหล่งช่วยเหลือ</h3>
+            <span class="close-btn" onclick="toggleMenu()">×</span>
+        </div>
+        <a href="https://checkgon.go.th/" target="_blank" class="menu-link">🔍 ฉลาดโอน (เช็คคนโกง)</a>
+        <a href="https://www.blacklistseller.com/" target="_blank" class="menu-link">📜 Blacklistseller</a>
+        <a href="https://thaipoliceonline.com/" target="_blank" class="menu-link">👮 แจ้งความออนไลน์</a>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("side-menu");
+            menu.classList.toggle("active");
+        }
+    </script>
+    <div class="welcome-card">
+        <img src="images/bird_sketch.png" alt="Mascot" class="mascot-img">
+        <h1 class="welcome-title">Web Security Game</h1>
+        <p class="welcome-subtitle">เรียนรู้ความปลอดภัยดิจิทัลผ่านเกมเล่าเรื่อง</p>
+
+        <input type="text" id="playerName" class="name-input" placeholder="กรอกชื่อของคุณ">
+        <button class="choice" onclick="startGame()">
+            ▶️ เริ่มเล่นเลย
+        </button>
+
+        <script>
+            function startGame() {
+                const name = document.getElementById("playerName").value.trim();
+                if (name) {
+                    localStorage.setItem("playerName", name);
+                    localStorage.setItem("tempScore", 0); // Reset score
+                    localStorage.setItem("lastScore", 0); // Reset final score text
+                    location.href = 'intro.html';
+                } else {
+                    alert("กรุณากรอกชื่อก่อนเริ่มเกม");
+                }
+            }
+        </script>
+    </div>
+</body>
+
+</html>

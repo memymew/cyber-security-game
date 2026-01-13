@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผลลัพธ์</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h2>ผลคะแนนของคุณ</h2>
+
+        <h2>ยินดีด้วย! คุณ <span id="userName"></span></h2>
+        <h1 id="scoreBox"></h1>
+
+        <div class="advice-box fade-in">
+            <h3 id="rankTitle"></h3>
+            <p id="adviceText" style="font-size: 18px; color: #555;"></p>
+        </div>
+
+        <button class="choice" onclick="location.href='select-level.html'">
+            ▶️ เลือกด่านใหม่
+        </button>
+    </div>
+
+    <script>
+        // Get data
+        const name = localStorage.getItem("playerName") || "ผู้เล่น";
+        const score = parseInt(localStorage.getItem("lastScore")) || 0;
+
+        document.getElementById("userName").innerText = name;
+        document.getElementById("scoreBox").innerText = score + " / 20";
+
+        // Logic for Rank
+        const rankTitle = document.getElementById("rankTitle");
+        const adviceText = document.getElementById("adviceText");
+
+        if (score <= 8) {
+            rankTitle.innerText = "🚨 ระดับความเสี่ยง: สูงมาก!";
+            rankTitle.className = "risk-high";
+            adviceText.innerText = "คุณมีความเสี่ยงที่จะถูกหลอกได้ง่าย! ควรศึกษาข้อมูลเกี่ยวกับกลโกงออนไลน์เพิ่มเติมและระมัดระวังในการคลิกลิงก์หรือให้ข้อมูลส่วนตัว";
+        } else if (score <= 15) {
+            rankTitle.innerText = "⚠️ ระดับความเสี่ยง: ปานกลาง";
+            rankTitle.className = "risk-med";
+            adviceText.innerText = "คุณมีความรู้พื้นฐานที่ดี แต่ยังอาจพลาดในบางจุด ลองสังเกตรายละเอียดเล็กๆ น้อยๆ เพิ่มเติมเพื่อความปลอดภัยสูงสุด";
+        } else {
+            rankTitle.innerText = "🛡️ ระดับความเสี่ยง: ต่ำ (ยอดเยี่ยม!)";
+            rankTitle.className = "risk-low";
+            adviceText.innerText = "สุดยอด! คุณมีภูมิคุ้มกันทางไซเบอร์ที่แข็งแกร่ง ยากที่มิจฉาชีพจะหลอกคุณได้ รักษาความรอบคอบแบบนี้ต่อไปนะ!";
+        }
+    </script>
+
+</body>
+
+</html>

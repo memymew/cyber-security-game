@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game_engine.js"></script>
+</head>
+
+<body>
+
+    <div id="scene-container"></div>
+
+    <script>
+        const level = 0; // 0 = Intro level
+
+        const scenes = [
+            {
+                img: "images/car_sketch.png",
+                questionImg: "images/bird_sketch.png",
+                story: "เรากำลังย้อนเวลา<br>กลับไปบ้านที่คุณอยู่ในวัยเด็กกัน",
+                question: "", // No question in scene 1, purely narrative? 
+                // Wait, game_engine assumes Story -> Question flow. 
+                // Scenes array item logic: 
+                // Step 1: Show Story (img + story text) -> Click Next
+                // Step 2: Show Question (question text + options)
+                // For the intro, the first part is JUST story?
+                // The user request: "Scene 1: Car Window... We are going back time".
+                // Then "Scene 2: Bird... How is the weather?".
+                // So Scene 1 is pure story, Scene 2 is Question.
+                // My engine enforces (Story -> Question) PAIR per array item.
+                // To support "Pure Story" scene, I can make question empty or handle it.
+                // But looking at the reference:
+                // Scene 1 DOES NOT have options. It just has text and image.
+                // Scene 2 HAS options.
+
+                // Hack: Make Scene 1 have a dummy question that auto-advances or just use the Story part?
+                // Actually, if I provide empty options, maybe my engine renders nothing for options?
+                // Let's look at game_engine.js 'showQuestion' logic.
+                // It renders `sceneData.question` and `optionsHtml`.
+                // If I want a pure story scene, I can just use one scene entry where:
+                // Story = "We are going back..."
+                // Question = "How is the weather?"
+                // Options = [...]
+                // BUT the images are different! Scene 1 Car, Scene 2 Bird.
+                // So it is TWO scenes.
+                // Scene 1: Story="We are going back", Image=Car. Question? 
+                // Maybe the Question phase is skipped?
+                // Let's modify the engine to handle "skip question" if options are empty?
+                // Or easier: Scene 1 simply asks a dummy question "Go to next?" or checks something.
+                // User's HTML example showed Scene 1 as "Section" with just text/img.
+                // Scene 2 as "Section" with text/options/img.
+
+                // Let's try to define Scene 1 with a 'dummy' QUESTION phase that serves as the transition to Scene 2?
+                // OR, treat "How is the weather" as the Question of Scene 1?
+                // Scene 1 Story: "We are going back...", Img: Car.
+                // Scene 1 Question: "How is the weather?", Img: Bird.
+                // YES! This fits the engine perfectly.
+                // Story Phase: Car Image + Intro Text.
+                // Question Phase: Bird Image + Weather Question.
+                // This matches the user's flow perfectly: Story -> Question.
+
+                question: "คุณว่าอากาศของวันนี้เป็นยังไง",
+                options: [
+                    "เป็นวันที่แดดจ้า",
+                    "เป็นวันที่ฝนเพิ่งหยุดตก",
+                    "เป็นวันที่ฟ้าสวย"
+                ],
+                correct: -1, // Special mode: All correct
+                reasons: [
+                    "ขอให้วันนี้เป็นวันที่สดใสของคุณนะ!",
+                    "ฟ้าหลังฝนย่อมงดงามเสมอ ขอให้มีความสุขนะ!",
+                    "ขอให้ได้มองเห็นสิ่งสวยงามในทุกวันเลยนะ!"
+                ]
+            },
+            // Wait, is there more? 
+            // User request: "Scene 1 Car... Scene 2 Bird".
+            // My engine structure: One Item = (Story View) -> Next -> (Question View).
+            // So if I map:
+            // Item 1 Story = Car Scene.
+            // Item 1 Question = Bird Scene.
+            // Then it works perfectly as ONE game engine 'scene'.
+        ];
+
+        startLevel(level, scenes);
+    </script>
+
+</body>
+
+</html>
